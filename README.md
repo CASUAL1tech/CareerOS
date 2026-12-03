@@ -6,7 +6,7 @@ CareerOS is an AI-powered career development platform built for **Hack2Skill × 
 
 The goal is simple: help users understand where they stand, identify where they want to go, and figure out what they should do next.
 
-- **Live Link:** `https://careeros-3064.ai.studio`
+- **Live Link:** `https://careeros-3064-794227840581.asia-southeast1.run.app`
 
 ---
 
