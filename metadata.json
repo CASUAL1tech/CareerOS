@@ -1,0 +1,6 @@
+{
+  "name": "CareerOS",
+  "description": "Your Future. Your Roadmap. Your AI. A personal AI career operating system for undergraduate engineering students powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

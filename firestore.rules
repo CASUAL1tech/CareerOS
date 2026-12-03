@@ -1,0 +1,519 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isBoundedIntList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is int);
+    }
+
+    function isBoundedMapList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    // Master Gate: Verify parent user profile exists and belongs to the requester
+    function hasValidParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints
+    // =========================================================================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'avatarUrl',
+          'educationLevel',
+          'academicYear',
+          'college',
+          'branch',
+          'selectedCareer',
+          'weeklyHours',
+          'learningStyle',
+          'currentSkills',
+          'favoriteSubjects',
+          'technicalInterests',
+          'nonTechnicalInterests',
+          'strengths',
+          'improvementAreas',
+          'targetCareerPaths',
+          'readinessEstimate',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'avatarUrl',
+          'educationLevel',
+          'academicYear',
+          'college',
+          'branch',
+          'selectedCareer',
+          'weeklyHours',
+          'learningStyle',
+          'currentSkills',
+          'favoriteSubjects',
+          'technicalInterests',
+          'nonTechnicalInterests',
+          'strengths',
+          'improvementAreas',
+          'targetCareerPaths',
+          'readinessEstimate',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.avatarUrl is string && data.avatarUrl.size() <= 300 &&
+        data.educationLevel is string && data.educationLevel.size() <= 100 &&
+        data.academicYear is string && data.academicYear.size() <= 80 &&
+        data.college is string && data.college.size() <= 160 &&
+        data.branch is string && data.branch.size() <= 160 &&
+        data.selectedCareer is string && data.selectedCareer.size() <= 120 &&
+        data.weeklyHours is int && data.weeklyHours >= 1 && data.weeklyHours <= 60 &&
+        data.learningStyle is string && data.learningStyle.size() <= 140 &&
+        isBoundedStringList(data.currentSkills, 25) &&
+        isBoundedStringList(data.favoriteSubjects, 15) &&
+        isBoundedStringList(data.technicalInterests, 15) &&
+        isBoundedStringList(data.nonTechnicalInterests, 15) &&
+        isBoundedStringList(data.strengths, 15) &&
+        isBoundedStringList(data.improvementAreas, 15) &&
+        isBoundedStringList(data.targetCareerPaths, 10) &&
+        data.readinessEstimate is int && data.readinessEstimate >= 0 && data.readinessEstimate <= 100 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRoadmap(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'careerTitle',
+          'overview',
+          'phaseCount',
+          'completedMilestones',
+          'totalMilestones',
+          'phases',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'careerTitle',
+          'overview',
+          'phaseCount',
+          'completedMilestones',
+          'totalMilestones',
+          'phases',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.careerTitle is string && data.careerTitle.size() >= 1 && data.careerTitle.size() <= 120 &&
+        data.overview is string && data.overview.size() <= 1000 &&
+        data.phaseCount is int && data.phaseCount >= 0 && data.phaseCount <= 10 &&
+        data.completedMilestones is int && data.completedMilestones >= 0 && data.completedMilestones <= 100 &&
+        data.totalMilestones is int && data.totalMilestones >= 0 && data.totalMilestones <= 100 &&
+        isBoundedMapList(data.phases, 8) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'description',
+          'difficulty',
+          'status',
+          'saved',
+          'selected',
+          'estimatedEffort',
+          'portfolioValue',
+          'githubUrl',
+          'technologies',
+          'skillsGained',
+          'milestones',
+          'completedMilestones',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'title',
+          'description',
+          'difficulty',
+          'status',
+          'saved',
+          'selected',
+          'estimatedEffort',
+          'portfolioValue',
+          'githubUrl',
+          'technologies',
+          'skillsGained',
+          'milestones',
+          'completedMilestones',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.description is string && data.description.size() <= 1000 &&
+        data.difficulty is string && data.difficulty in ['Beginner', 'Intermediate', 'Advanced'] &&
+        data.status is string && data.status in ['idea', 'in_progress', 'completed'] &&
+        data.saved is bool &&
+        data.selected is bool &&
+        data.estimatedEffort is string && data.estimatedEffort.size() <= 80 &&
+        data.portfolioValue is string && data.portfolioValue.size() <= 500 &&
+        data.githubUrl is string && data.githubUrl.size() <= 300 &&
+        isBoundedStringList(data.technologies, 12) &&
+        isBoundedStringList(data.skillsGained, 12) &&
+        isBoundedStringList(data.milestones, 12) &&
+        isBoundedIntList(data.completedMilestones, 12) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSavedOpportunity(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'opportunityId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'opportunityId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.opportunityId) &&
+        data.opportunityId.size() <= 100 &&
+        data.status is string && data.status in ['Saved', 'Preparing', 'Applied', 'Interviewing', 'Completed'] &&
+        data.notes is string && data.notes.size() <= 600 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCheckin(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'role',
+          'content',
+          'clientTimestamp',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'role',
+          'content',
+          'clientTimestamp',
+          'createdAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.role is string && data.role in ['user', 'assistant'] &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 4000 &&
+        data.clientTimestamp is string && data.clientTimestamp.size() <= 60 &&
+        data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection 1: /users/{userId} (PII Isolated, Master Source of Truth)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action: Update Student Profile Details
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'avatarUrl',
+            'educationLevel',
+            'academicYear',
+            'college',
+            'branch',
+            'selectedCareer',
+            'weeklyHours',
+            'learningStyle',
+            'currentSkills',
+            'favoriteSubjects',
+            'technicalInterests',
+            'nonTechnicalInterests',
+            'strengths',
+            'improvementAreas',
+            'targetCareerPaths',
+            'readinessEstimate',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+
+      // =======================================================================
+      // Collection 2: /users/{userId}/roadmaps/{roadmapId}
+      // =======================================================================
+      match /roadmaps/{roadmapId} {
+        allow get: if isSignedIn() &&
+          isValidId(userId) &&
+          isValidId(roadmapId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+
+        allow list: if false;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(roadmapId) &&
+          isOwner(userId) &&
+          isValidRoadmap(incoming()) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(roadmapId) &&
+          isOwner(userId) &&
+          isValidRoadmap(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId) &&
+          (
+            // Action: Update Roadmap Progress or Regenerate Roadmap
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'careerTitle',
+              'overview',
+              'phaseCount',
+              'completedMilestones',
+              'totalMilestones',
+              'phases',
+              'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(roadmapId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+      }
+
+      // =======================================================================
+      // Collection 3: /users/{userId}/projects/{projectId}
+      // =======================================================================
+      match /projects/{projectId} {
+        allow get: if isSignedIn() &&
+          isValidId(userId) &&
+          isValidId(projectId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+
+        // Secure List Query without get()/exists() cost amplification
+        allow list: if isSignedIn() &&
+          isOwner(userId) &&
+          resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(projectId) &&
+          isOwner(userId) &&
+          isValidProject(incoming()) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(projectId) &&
+          isOwner(userId) &&
+          isValidProject(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId) &&
+          (
+            // Action 1: Update Active Project (non-terminal state)
+            (existing().status != 'completed' &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'title',
+                'description',
+                'difficulty',
+                'status',
+                'saved',
+                'selected',
+                'estimatedEffort',
+                'portfolioValue',
+                'githubUrl',
+                'technologies',
+                'skillsGained',
+                'milestones',
+                'completedMilestones',
+                'updatedAt'
+              ])) ||
+            // Action 2: Terminal State Lock — Completed projects only accept idempotent sync timestamp
+            (existing().status == 'completed' &&
+              incoming().status == 'completed' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']))
+          );
+
+        allow delete: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(projectId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+      }
+
+      // =======================================================================
+      // Collection 4: /users/{userId}/opportunities/{oppId}
+      // =======================================================================
+      match /opportunities/{oppId} {
+        allow get: if isSignedIn() &&
+          isValidId(userId) &&
+          isValidId(oppId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+
+        // Secure List Query without get()/exists() cost amplification
+        allow list: if isSignedIn() &&
+          isOwner(userId) &&
+          resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(oppId) &&
+          isOwner(userId) &&
+          isValidSavedOpportunity(incoming()) &&
+          incoming().opportunityId == oppId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(oppId) &&
+          isOwner(userId) &&
+          isValidSavedOpportunity(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().opportunityId == existing().opportunityId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          hasValidParentUser(userId) &&
+          (
+            // Action 1: Update Active Opportunity Application Tracking
+            (existing().status != 'Completed' &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'status',
+                'notes',
+                'updatedAt'
+              ])) ||
+            // Action 2: Terminal State Lock — Completed applications only accept idempotent sync timestamp
+            (existing().status == 'Completed' &&
+              incoming().status == 'Completed' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']))
+          );
+
+        allow delete: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(oppId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+      }
+
+      // =======================================================================
+      // Collection 5: /users/{userId}/checkins/{checkinId} (Append-Only)
+      // =======================================================================
+      match /checkins/{checkinId} {
+        allow get: if isSignedIn() &&
+          isValidId(userId) &&
+          isValidId(checkinId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+
+        // Secure List Query without get()/exists() cost amplification
+        allow list: if isSignedIn() &&
+          isOwner(userId) &&
+          resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(checkinId) &&
+          isOwner(userId) &&
+          isValidCheckin(incoming()) &&
+          incoming().createdAt == request.time &&
+          hasValidParentUser(userId);
+
+        // Append-only conversation log
+        allow update: if false;
+
+        allow delete: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(checkinId) &&
+          isOwner(userId) &&
+          hasValidParentUser(userId);
+      }
+    }
+  }
+}

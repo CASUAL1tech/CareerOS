@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #070910;
+  --color-surface: #0D111C;
+  --color-surface-raised: #131929;
+  --color-border-subtle: #1D2538;
+  --color-border-strong: #2B3652;
+  --color-accent-violet: #7C5CFF;
+  --color-accent-violet-hover: #6D4AF4;
+  --color-accent-cobalt: #3B82F6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #070910;
+    color: #F1F5F9;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light typography on dark surfaces */
+  body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070910;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1D2538;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2B3652;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ambient top wash for hero/page framing */
+.ambient-canvas {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(124, 92, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 85% 0%, rgba(59, 130, 246, 0.07), transparent 65%);
+}
+
+/* Markdown prose polish for CareerOS AI and README preview */
+.careeros-prose h1,
+.careeros-prose h2,
+.careeros-prose h3 {
+  font-family: var(--font-display);
+  color: #F8FAFC;
+  font-weight: 600;
+  margin-top: 1.1em;
+  margin-bottom: 0.45em;
+}
+.careeros-prose h1 { font-size: 1.2rem; }
+.careeros-prose h2 { font-size: 1.05rem; }
+.careeros-prose h3 { font-size: 0.95rem; }
+.careeros-prose p {
+  margin-bottom: 0.65em;
+  line-height: 1.65;
+  color: #CBD5E1;
+}
+.careeros-prose ul,
+.careeros-prose ol {
+  margin-bottom: 0.75em;
+  padding-left: 1.25rem;
+  color: #CBD5E1;
+}
+.careeros-prose ul { list-style-type: disc; }
+.careeros-prose ol { list-style-type: decimal; }
+.careeros-prose li {
+  margin-bottom: 0.3em;
+  line-height: 1.55;
+}
+.careeros-prose strong {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+.careeros-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: #131929;
+  border: 1px solid #1D2538;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  color: #C4B5FD;
+}
+.careeros-prose pre {
+  background-color: #090C15;
+  border: 1px solid #1D2538;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.careeros-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #E2E8F0;
+}

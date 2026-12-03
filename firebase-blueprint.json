@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student career profile, preferences, skills, and readiness metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student who owns this profile."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Student full display name."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Relative or remote profile portrait URL."
+        },
+        "educationLevel": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Undergraduate or graduate engineering degree level."
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Current academic year or semester."
+        },
+        "college": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "College or university name."
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Engineering branch or major."
+        },
+        "selectedCareer": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Currently selected primary target career path."
+        },
+        "weeklyHours": {
+          "type": "integer",
+          "description": "Weekly available learning hours (1 to 60)."
+        },
+        "learningStyle": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Preferred learning modality."
+        },
+        "currentSkills": {
+          "type": "array",
+          "description": "Up to 25 current technical skills."
+        },
+        "favoriteSubjects": {
+          "type": "array",
+          "description": "Up to 15 favourite academic subjects."
+        },
+        "technicalInterests": {
+          "type": "array",
+          "description": "Up to 15 technical areas of interest."
+        },
+        "nonTechnicalInterests": {
+          "type": "array",
+          "description": "Up to 15 non-technical interests."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 15 student strengths."
+        },
+        "improvementAreas": {
+          "type": "array",
+          "description": "Up to 15 areas needing improvement."
+        },
+        "targetCareerPaths": {
+          "type": "array",
+          "description": "Up to 10 candidate career paths."
+        },
+        "readinessEstimate": {
+          "type": "integer",
+          "description": "Estimated career readiness percentage (0 to 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "avatarUrl",
+        "educationLevel",
+        "academicYear",
+        "college",
+        "branch",
+        "selectedCareer",
+        "weeklyHours",
+        "learningStyle",
+        "currentSkills",
+        "favoriteSubjects",
+        "technicalInterests",
+        "nonTechnicalInterests",
+        "strengths",
+        "improvementAreas",
+        "targetCareerPaths",
+        "readinessEstimate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerRoadmap": {
+      "title": "CareerRoadmap",
+      "description": "Personalized multi-phase career roadmap and milestone completion progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the roadmap owner."
+        },
+        "careerTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Target career path for this roadmap."
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Executive summary of the roadmap strategy."
+        },
+        "phaseCount": {
+          "type": "integer",
+          "description": "Number of roadmap phases (0 to 10)."
+        },
+        "completedMilestones": {
+          "type": "integer",
+          "description": "Count of completed milestones."
+        },
+        "totalMilestones": {
+          "type": "integer",
+          "description": "Total milestone count across phases."
+        },
+        "phases": {
+          "type": "array",
+          "description": "Up to 8 structured roadmap phases with nested milestones."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of roadmap creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last roadmap update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "careerTitle",
+        "overview",
+        "phaseCount",
+        "completedMilestones",
+        "totalMilestones",
+        "phases",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Engineering portfolio project tracked in Project Studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the project owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Project title."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Detailed project overview."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "description": "Project complexity tier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["idea", "in_progress", "completed"],
+          "description": "Current build lifecycle state."
+        },
+        "saved": {
+          "type": "boolean",
+          "description": "Whether the student bookmarked this project."
+        },
+        "selected": {
+          "type": "boolean",
+          "description": "Whether this project is active in the build queue."
+        },
+        "estimatedEffort": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Estimated engineering effort."
+        },
+        "portfolioValue": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Why this project strengthens recruiter evaluation."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional repository URL."
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Up to 12 stack technologies."
+        },
+        "skillsGained": {
+          "type": "array",
+          "description": "Up to 12 target skills practiced."
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Up to 12 build milestones."
+        },
+        "completedMilestones": {
+          "type": "array",
+          "description": "Up to 12 completed milestone indices."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of project creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last project update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "difficulty",
+        "status",
+        "saved",
+        "selected",
+        "estimatedEffort",
+        "portfolioValue",
+        "githubUrl",
+        "technologies",
+        "skillsGained",
+        "milestones",
+        "completedMilestones",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedOpportunity": {
+      "title": "SavedOpportunity",
+      "description": "Opportunity Radar bookmark and application status record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "opportunityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the tracked opportunity."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Saved", "Preparing", "Applied", "Interviewing", "Completed"],
+          "description": "Application tracking state."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Personal preparation notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial bookmark (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "opportunityId",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AgentCheckin": {
+      "title": "AgentCheckin",
+      "description": "Immutable CareerOS AI chat check-in message.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message speaker role."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Markdown message body."
+        },
+        "clientTimestamp": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Client ISO-8601 ordering timestamp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of record creation (immutable)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "role",
+        "content",
+        "clientTimestamp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated student career profile and metadata document."
+    },
+    "/users/{userId}/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/CareerRoadmap" },
+      "description": "Owner-isolated active career roadmap document (e.g., current)."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "Owner-isolated Project Studio tracked builds."
+    },
+    "/users/{userId}/opportunities/{oppId}": {
+      "schema": { "$ref": "#/entities/SavedOpportunity" },
+      "description": "Owner-isolated Opportunity Radar saved applications."
+    },
+    "/users/{userId}/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/AgentCheckin" },
+      "description": "Owner-isolated append-only CareerOS AI conversation check-ins."
+    }
+  }
+}
