@@ -131,26 +131,42 @@ CareerOS integrates Google's Gemini models via the official `@google/genai` SDK 
 
 ### System Flow
 
-text
-                       USER (Browser)
-                             │
-                             ▼
-                     CAREEROS FRONTEND
-                 React + TypeScript + Vite
-                             │
-                      API / Auth Layer
-                             │
-                             ▼
-                  EXPRESS BACKEND SERVER
-                 (server.ts + server/)
-                      /             \
-                     v               v
-            Google Gemini API   Firebase / Persistence
-             (@google/genai)     & Workspace Store
-                      \             /
-                       v           v
-              PERSONALIZED CAREER WORKSPACE
-        (Discover · Roadmap · Learn · Projects · Agent)
+```text
+USER (Browser)
+      │
+      ▼
+CAREEROS FRONTEND
+React + TypeScript + Vite
+      │
+  API / Auth Layer
+      │
+      ▼
+EXPRESS BACKEND SERVER
+(server.ts + server/)
+   /             \
+  ▼               ▼
+Google Gemini API   Firebase / Persistence
+(@google/genai)     & Workspace Store
+  \               /
+   ▼             ▼
+PERSONALIZED CAREER WORKSPACE
+
+(Discover · Roadmap · Learn · Projects · Agent)
+```
+### Scripts
+
+```bash
+npm run dev — Start local development server
+npm run build — Production Next.js build
+npm run start — Start production build locally
+npm run typecheck — Strict TypeScript check (tsc --noEmit)
+npm run lint — ESLint check
+npm run test — Unit & AI contract tests
+npm run validate:data — Verify all 10 blueprints, skills, resources, and opportunities schemas & DAG acyclicity
+npm run check:links — Verify dataset URLs in data/*.json
+npm run test:e2e — Run Playwright E2E + axe accessibility suite
+npm run test:live-ai — Run live smoke calls against /api/ai/*
+```
 
 
 ## 7. Security & Data Management
@@ -185,33 +201,25 @@ text
 
 ### Installation & Setup
 
-1. **Clone the repository:**
+0. **Clone the repository:**
    ```bash
    git clone [https://github.com/CASUAL1tech/CareerOS.git](https://github.com/CASUAL1tech/CareerOS.git)
    cd CareerOS
-2. Install dependencies:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Get a free Gemini API key from Google AI Studio: [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) and paste it into `.env.local` as `GEMINI_API_KEY=...`. *(Optional: CareerOS still loads and all deterministic engines work without a key.)*
+4. Run locally:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-Bash
-
-npm install  
-
-Configure environment variables:
-
-Bash
-cp .env.example .env
-Open .env and add your GEMINI_API_KEY along with your Firebase configuration values.
-
-Start the development server:
-
-Bash
-npm run dev
-The application runs locally at http://localhost:3000.
-
-Additional Scripts
-Bash
-npm run build   # Build the frontend and server for production
-npm run lint    # Run ESLint and TypeScript checks
-npm test        # Run Vitest test suites
 
 ## 10. Assumptions & Design Decisions
 Career development starts before job applications: Students need role clarity, structured skill building, and tangible projects long before applying to full-time roles.
