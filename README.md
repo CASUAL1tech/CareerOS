@@ -3,6 +3,8 @@
 > **From career uncertainty to a structured, actionable engineering journey.**  
 > An AI-powered career development workspace built with **React**, **TypeScript**, **Express**, **Firebase**, and **Google Gemini**.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Cloud%20Run-4285F4?style=for-the-badge)](https://careeros-3064-794227840581.asia-southeast1.run.app)
 [![TypeScript](https://img.shields.io/badge/TypeScript-98.8%25-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://github.com/CASUAL1tech/CareerOS)
 [![Hackathon](https://img.shields.io/badge/Built%20For-Hack2Skill%20%C3%97%20Prompt%20War-7C3AED?style=for-the-badge)](https://github.com/CASUAL1tech/CareerOS)
@@ -25,8 +27,9 @@ CareerOS is an AI-powered career development platform built for **Hack2Skill × 
 8. [Tech Stack](#8-tech-stack)
 9. [Run CareerOS Locally](#9-run-careeros-locally)
 10. [Assumptions & Design Decisions](#10-assumptions--design-decisions)
-11. [Current Scope & Future Roadmap](#11-current-scope--future-roadmap)
-12. [Built For](#12-built-for)
+11. [What Is Real vs. Demo / Sample Data](#11-what-is-real-vs-demo--sample-data)
+12. [Current Scope & Future Roadmap](#12-current-scope--future-roadmap)
+13. [Built For](#13-built-for)
 
 ---
 
@@ -189,7 +192,9 @@ text
 2. Install dependencies:
 
 Bash
-npm install
+
+npm install  
+
 Configure environment variables:
 
 Bash
@@ -221,7 +226,17 @@ AI augments human judgment: Gemini structures roadmaps, ideas, and feedback whil
 
 Guest access removes friction: Allowing visitors and hackathon judges to explore immediately without a mandatory sign-up wall makes evaluation fast and accessible.
 
-## 11. Current Scope & Future Roadmap
+## 11. What Is Real vs. Demo / Sample Data
+To keep evaluation transparent for judges and users, CareerOS separates live production services from local guest/sample data:
+
+| Component | Real / Live Production Behavior | Guest / Sample Behavior |
+| :--- | :--- | :--- |
+| **AI Generation & Career Agent** | Live server-side calls to Google Gemini (`@google/genai`) through Express API endpoints in `server/` | Same live Gemini API responses when server keys are configured; deterministic fallback templates if offline |
+| **Authentication & Storage** | Real Firebase Authentication and user-scoped Cloud Firestore persistence (`firestore.rules`) | Browser-local persistence in Guest/Demo Mode so visitors can test immediately without signing up |
+| **Readiness & Gap Scoring** | Deterministic TypeScript logic calculating profile completion, milestone progress, and skill coverage | Runs identically on guest workspace state |
+| **Opportunities & Tracks** | User-bookmarked and custom-tracked opportunities stored in workspace state | Pre-seeded starter catalog of hackathons, programs, and learning tracks for instant exploration |
+
+## 12. Current Scope & Future Roadmap
 Deeper integrations with live job boards, hackathon platforms, and structured learning providers
 
 Richer readiness analytics and cross-module progress visualizations
@@ -232,7 +247,7 @@ Public, shareable developer portfolio and readiness profile links
 
 Multi-turn coaching workflows and proactive check-ins in the AI Career Agent
 
-## 12. Built For
+## 13. Built For
 Hack2Skill × Prompt War
 
 Built by A.D. Akash (@CASUAL1tech) using Google AI Studio and Google Gemini to turn scattered career exploration into a clear, actionable engineering roadmap.
