@@ -13,6 +13,7 @@ import {
   runCareerAgent,
 } from './server/gemini.ts';
 import {
+  apiFallbackErrorHandler,
   createAuthGuardMiddleware,
   createRateLimiter,
   formatSafeApiError,
@@ -234,13 +235,22 @@ export function createApp(options: CreateAppOptions = {}): Express {
         });
         return;
       }
+      const cleanQuestion = typeof question === 'string' ? sanitizeTextInput(question, 1000) : undefined;
+      const cleanAnswer = typeof answer === 'string' ? sanitizeTextInput(answer, 4000) : undefined;
+      if (mode === 'interview-evaluate' && (!cleanQuestion || !cleanAnswer)) {
+        res.status(422).json({
+          error: 'Both question and answer are required to evaluate an interview response.',
+          code: 'UNPROCESSABLE_ENTITY',
+        });
+        return;
+      }
       const data = await handlers.generateProfessionalFeedback({
         mode,
         targetCareer: cleanCareer,
         profile: sanitizePayloadStrings(profile) as Parameters<typeof generateProfessionalFeedback>[0]['profile'],
         inputText: typeof inputText === 'string' ? sanitizeTextInput(inputText, 6000) : undefined,
-        question: typeof question === 'string' ? sanitizeTextInput(question, 1000) : undefined,
-        answer: typeof answer === 'string' ? sanitizeTextInput(answer, 4000) : undefined,
+        question: cleanQuestion,
+        answer: cleanAnswer,
       });
       res.json(data);
     } catch (err) {
@@ -282,6 +292,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API route not found.', code: 'NOT_FOUND' });
   });
+
+  app.use(apiFallbackErrorHandler);
 
   return app;
 }

@@ -28,9 +28,18 @@ jobs:
           fi
 
       - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Lint and Firestore rules check
         run: npm run lint
 
-      - name: Run unit and API test suite
+      - name: Validate structured data and schemas
+        run: npm run validate:data
+
+      - name: Verify documentation and entry-point links
+        run: npm run check:links
+
+      - name: Run offline unit, security, and API contract tests
         run: npm test
 
       - name: Build production bundle

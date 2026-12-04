@@ -36,13 +36,20 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
       if (!isRetryable || attempt === maxRetries) {
         throw err;
       }
-      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+      const backoffMs = process.env.VITEST === 'true' ? 0 : 600 * (attempt + 1);
+      if (backoffMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+      }
     }
   }
   throw lastError;
 }
 
-function parseJsonSafe<T>(rawText: string | undefined, fallbackLabel: string): T {
+/**
+ * Safely parses JSON returned by Gemini, stripping optional Markdown code fences or
+ * surrounding prose and throwing a descriptive error if the payload cannot be decoded.
+ */
+export function parseJsonSafe<T>(rawText: string | undefined, fallbackLabel: string): T {
   if (!rawText || !rawText.trim()) {
     throw new Error(`Gemini returned an empty response while generating ${fallbackLabel}.`);
   }
@@ -52,7 +59,21 @@ function parseJsonSafe<T>(rawText: string | undefined, fallbackLabel: string): T
     .replace(/^```\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
-  return JSON.parse(cleaned) as T;
+
+  try {
+    return JSON.parse(cleaned) as T;
+  } catch {
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      try {
+        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)) as T;
+      } catch {
+        // fall through to structured error
+      }
+    }
+    throw new Error(`Invalid JSON returned while generating ${fallbackLabel}.`);
+  }
 }
 
 export async function generateProfileSummary(profile: Record<string, unknown>) {

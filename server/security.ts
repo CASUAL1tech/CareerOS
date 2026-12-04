@@ -171,7 +171,7 @@ export function createAuthGuardMiddleware(verifyToken: TokenVerifier) {
 }
 
 /**
- * Catches Express JSON body-parser syntax errors and returns clean 400 JSON without stack traces.
+ * Catches Express JSON body-parser syntax and payload-size errors and returns clean JSON without stack traces.
  */
 export function malformedJsonErrorHandler(
   err: unknown,
@@ -179,10 +179,18 @@ export function malformedJsonErrorHandler(
   res: Response,
   next: NextFunction
 ): void {
+  const errWithStatus = err as { status?: number; type?: string } | null;
+  if (errWithStatus?.status === 413 || errWithStatus?.type === 'entity.too.large') {
+    res.status(413).json({
+      error: 'Request payload exceeds the 1MB limit.',
+      code: 'PAYLOAD_TOO_LARGE',
+    });
+    return;
+  }
   if (
     err instanceof SyntaxError &&
-    typeof (err as SyntaxError & { status?: number }).status === 'number' &&
-    (err as SyntaxError & { status?: number }).status === 400
+    typeof errWithStatus?.status === 'number' &&
+    errWithStatus.status === 400
   ) {
     res.status(400).json({
       error: 'Malformed JSON request body.',
@@ -217,9 +225,51 @@ export function formatSafeApiError(err: unknown): ApiErrorPayload {
       error: 'Gemini rate limit reached. Please wait a moment and try again.',
     };
   }
+  if (
+    message.includes('DEADLINE_EXCEEDED') ||
+    message.includes('UNAVAILABLE') ||
+    message.includes('503')
+  ) {
+    return {
+      status: 503,
+      code: 'AI_UPSTREAM_UNAVAILABLE',
+      error: 'Gemini AI service is temporarily unavailable. Please retry in a moment.',
+    };
+  }
+  if (
+    message.includes('Invalid JSON returned while generating') ||
+    message.includes('Gemini returned an empty response')
+  ) {
+    return {
+      status: 502,
+      code: 'AI_INVALID_RESPONSE',
+      error: 'The AI service returned an unreadable response. Please try again.',
+    };
+  }
   return {
     status: 500,
     code: 'INTERNAL_SERVER_ERROR',
     error: 'An unexpected error occurred while processing your request.',
   };
+}
+
+/**
+ * Final Express error-handling middleware ensuring all /api errors return safe JSON instead of HTML stack traces.
+ */
+export function apiFallbackErrorHandler(
+  err: unknown,
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+  if (req.path.startsWith('/api')) {
+    const formatted = formatSafeApiError(err);
+    res.status(formatted.status).json({ error: formatted.error, code: formatted.code });
+    return;
+  }
+  next(err);
 }

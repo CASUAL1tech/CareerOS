@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit && eslint .",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "check:links": "tsx scripts/check-links.ts",
     "test": "vitest run"
   },
   "dependencies": {

@@ -197,4 +197,59 @@ describe('CareerOS Express API validation & error handling', () => {
     expect(quotaRes.status).toBe(429);
     expect(quotaRes.body.code).toBe('AI_RATE_LIMITED');
   });
+
+  it('validates interview-evaluate fields, maps 502/503 AI errors, and rejects oversized payloads with 413 JSON', async () => {
+    const handlers = buildMockHandlers();
+    const app = createApp({ aiHandlers: handlers });
+    const profile = { name: 'Aarav Sharma', selectedCareer: 'AI and Machine Learning' };
+
+    // Missing question/answer on interview-evaluate returns 422
+    const incompleteEval = await request(app)
+      .post('/api/ai/professional-feedback')
+      .send({ profile, targetCareer: 'AI', mode: 'interview-evaluate', question: 'Explain RAG?' });
+    expect(incompleteEval.status).toBe(422);
+    expect(incompleteEval.body.code).toBe('UNPROCESSABLE_ENTITY');
+
+    // Valid interview-evaluate succeeds
+    const validEval = await request(app)
+      .post('/api/ai/professional-feedback')
+      .send({
+        profile,
+        targetCareer: 'AI',
+        mode: 'interview-evaluate',
+        question: 'Explain RAG?',
+        answer: 'Retrieval augmented generation grounds responses in indexed chunks.',
+      });
+    expect(validEval.status).toBe(200);
+
+    // Oversized body (> 1MB) returns structured 413 JSON instead of HTML stack trace
+    const oversizedRes = await request(app)
+      .post('/api/ai/agent')
+      .set('Content-Type', 'application/json')
+      .send(JSON.stringify({ message: 'x'.repeat(1_200_000) }));
+    expect(oversizedRes.status).toBe(413);
+    expect(oversizedRes.body).toEqual({
+      error: 'Request payload exceeds the 1MB limit.',
+      code: 'PAYLOAD_TOO_LARGE',
+    });
+
+    // Transient 503 UNAVAILABLE and malformed JSON 502 mappings
+    handlers.generateLearningPlan = vi.fn().mockRejectedValue(new Error('503 UNAVAILABLE'));
+    handlers.generateProjects = vi
+      .fn()
+      .mockRejectedValue(new Error('Invalid JSON returned while generating project recommendations.'));
+    const errorApp = createApp({ aiHandlers: handlers });
+
+    const unavailableRes = await request(errorApp)
+      .post('/api/ai/learning-plan')
+      .send({ profile, targetCareer: 'AI' });
+    expect(unavailableRes.status).toBe(503);
+    expect(unavailableRes.body.code).toBe('AI_UPSTREAM_UNAVAILABLE');
+
+    const badJsonRes = await request(errorApp)
+      .post('/api/ai/generate-projects')
+      .send({ profile, targetCareer: 'AI' });
+    expect(badJsonRes.status).toBe(502);
+    expect(badJsonRes.body.code).toBe('AI_INVALID_RESPONSE');
+  });
 });
