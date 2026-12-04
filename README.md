@@ -21,14 +21,14 @@ CareerOS is an AI-powered career development platform built for **Hack2Skill × 
 2. [Our Approach](#2-our-approach)
 3. [Core Workspace Modules](#3-core-workspace-modules)
 4. [How CareerOS Works](#4-how-careeros-works)
-5. [AI Implementation & Application Logic](#5-ai-implementation--application-logic)
-6. [Architecture & Project Structure](#6-architecture--project-structure)
-7. [Security & Data Management](#7-security--data-management)
+5. [AI Implementation & Application Logic](#5-ai-implementation-application-logic)
+6. [Architecture & Project Structure](#6-architecture-project-structure)
+7. [Security & Data Management](#7-security-data-management)
 8. [Tech Stack](#8-tech-stack)
 9. [Run CareerOS Locally](#9-run-careeros-locally)
-10. [Assumptions & Design Decisions](#10-assumptions--design-decisions)
-11. [What Is Real vs. Demo / Sample Data](#11-what-is-real-vs-demo--sample-data)
-12. [Current Scope & Future Roadmap](#12-current-scope--future-roadmap)
+10. [Assumptions & Design Decisions](#10-assumptions-design-decisions)
+11. [What Is Real vs. Demo / Sample Data](#11-what-is-real-vs-demo-sample-data)
+12. [Current Scope & Future Roadmap](#12-current-scope-future-roadmap)
 13. [Built For](#13-built-for)
 
 ---
@@ -203,8 +203,9 @@ npm run test:live-ai — Run live smoke calls against /api/ai/*
 
 0. **Clone the repository:**
    ```bash
-   git clone [https://github.com/CASUAL1tech/CareerOS.git](https://github.com/CASUAL1tech/CareerOS.git)
+   git clone https://github.com/CASUAL1tech/CareerOS.git
    cd CareerOS
+   ```
 1. Install dependencies:
    ```bash
    npm install
