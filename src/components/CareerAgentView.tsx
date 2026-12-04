@@ -58,7 +58,7 @@ export function CareerAgentView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-mono text-[#A78BFA]">
+          <p className="text-xs font-mono text-[#F59B85]">
             Persistent Context · Powered by Gemini AI
           </p>
           <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -74,7 +74,7 @@ export function CareerAgentView({
           type="button"
           onClick={onResetConversation}
           disabled={isSending}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-[#0D111C] border border-[#1D2538] hover:border-[#2B3652] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-[#101726] border border-white/[0.08] hover:border-white/[0.14] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           New Check-In
@@ -84,7 +84,7 @@ export function CareerAgentView({
       {/* Main Split: Conversation Canvas + Grounded Context Panel */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Chat Column */}
-        <div className="xl:col-span-8 bg-[#0D111C] border border-[#1D2538] rounded-xl flex flex-col h-[640px] overflow-hidden">
+        <div className="xl:col-span-8 bg-[#101726] border border-white/[0.08] rounded-xl flex flex-col h-[640px] overflow-hidden">
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-6 space-y-5">
             {workspace.agentMessages.map((msg: AgentMessage) => {
@@ -97,8 +97,8 @@ export function CareerAgentView({
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
                       isUser
-                        ? 'bg-[#131929] border-[#2B3652] text-slate-200'
-                        : 'bg-[#7C5CFF]/15 border-[#7C5CFF]/40 text-[#A78BFA]'
+                        ? 'bg-[#162033] border-white/[0.14] text-slate-200'
+                        : 'bg-[#F27D63]/15 border-[#F27D63]/40 text-[#F59B85]'
                     }`}
                   >
                     {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -107,8 +107,8 @@ export function CareerAgentView({
                   <div
                     className={`max-w-[85%] rounded-xl px-4 py-3.5 text-sm ${
                       isUser
-                        ? 'bg-[#131929] border border-[#2B3652] text-slate-100'
-                        : 'bg-[#070910] border border-[#1D2538] text-slate-200'
+                        ? 'bg-[#162033] border border-white/[0.14] text-slate-100'
+                        : 'bg-[#080D18] border border-white/[0.08] text-slate-200'
                     }`}
                   >
                     <p className="text-[11px] font-mono text-slate-500 mb-1.5">
@@ -128,11 +128,11 @@ export function CareerAgentView({
 
             {isSending && (
               <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#7C5CFF]/15 border border-[#7C5CFF]/40 text-[#A78BFA]">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#F27D63]/15 border border-[#F27D63]/40 text-[#F59B85]">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="bg-[#070910] border border-[#1D2538] rounded-xl px-4 py-3.5 flex items-center gap-2.5 text-xs text-slate-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-[#7C5CFF]" />
+                <div className="bg-[#080D18] border border-white/[0.08] rounded-xl px-4 py-3.5 flex items-center gap-2.5 text-xs text-slate-400">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#F27D63]" />
                   Evaluating your roadmap, projects, and weekly availability...
                 </div>
               </div>
@@ -147,7 +147,7 @@ export function CareerAgentView({
           </div>
 
           {/* Suggested Prompt Chips & Input Composer */}
-          <div className="border-t border-[#1D2538] bg-[#090C14] p-4 space-y-3">
+          <div className="border-t border-white/[0.08] bg-[#090C14] p-4 space-y-3">
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               {SUGGESTED_PROMPTS.map((chip) => (
                 <button
@@ -155,7 +155,7 @@ export function CareerAgentView({
                   type="button"
                   disabled={isSending}
                   onClick={() => handleChipClick(chip)}
-                  className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-[#131929] hover:bg-[#1B2338] border border-[#2B3652] rounded-lg transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+                  className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-[#162033] hover:bg-[#1D2940] border border-white/[0.14] rounded-lg transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
                 >
                   {chip}
                 </button>
@@ -169,12 +169,12 @@ export function CareerAgentView({
                 onChange={(e) => setInput(e.target.value)}
                 disabled={isSending}
                 placeholder="Ask CareerOS AI about your roadmap, skill gaps, projects, or internship readiness..."
-                className="flex-1 px-4 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                className="flex-1 px-4 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
               />
               <button
                 type="submit"
                 disabled={isSending || !input.trim()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <Send className="w-4 h-4" />
                 Send
@@ -184,7 +184,7 @@ export function CareerAgentView({
         </div>
 
         {/* Live Context Sidebar (Transparently shows real app data sent to Gemini) */}
-        <aside className="xl:col-span-4 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-5">
+        <aside className="xl:col-span-4 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-5">
           <div>
             <h2 className="text-base font-display font-semibold text-white">
               Active Context Grounding
@@ -194,7 +194,7 @@ export function CareerAgentView({
             </p>
           </div>
 
-          <div className="divide-y divide-[#1D2538] border-y border-[#1D2538] text-xs">
+          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
             <div className="py-3 flex justify-between gap-3">
               <span className="text-slate-400">Target Career</span>
               <span className="font-medium text-white text-right">
@@ -203,7 +203,7 @@ export function CareerAgentView({
             </div>
             <div className="py-3 flex justify-between gap-3">
               <span className="text-slate-400">Roadmap Progress</span>
-              <span className="font-mono text-[#A78BFA] tabular-nums">
+              <span className="font-mono text-[#F59B85] tabular-nums">
                 {metrics.roadmapPercent}% ({metrics.completedTasks}/{metrics.totalTasks} tasks)
               </span>
             </div>

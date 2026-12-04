@@ -39,8 +39,8 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#070910] text-slate-100 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-[#0D111C] border border-[#1D2538] rounded-xl p-8 space-y-5">
+        <div className="min-h-screen bg-[#080D18] text-slate-100 flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-[#101726] border border-white/[0.08] rounded-xl p-8 space-y-5">
             <div className="flex items-center gap-3 text-amber-400">
               <AlertTriangle className="w-5 h-5 shrink-0" />
               <h1 className="text-lg font-display font-semibold text-white">
@@ -53,7 +53,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-4 h-4" />
               Reload CareerOS

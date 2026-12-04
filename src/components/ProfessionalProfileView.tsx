@@ -187,7 +187,7 @@ export function ProfessionalProfileView({
     <div className="space-y-8">
       {/* Header */}
       <div className="space-y-1.5">
-        <p className="text-xs font-mono text-[#A78BFA]">
+        <p className="text-xs font-mono text-[#F59B85]">
           Placement &amp; Portfolio Studio · Target Role: {profile.selectedCareer}
         </p>
         <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -200,7 +200,7 @@ export function ProfessionalProfileView({
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#1D2538]">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-white/[0.08]">
         {[
           { id: 'resume' as ProfileTab, label: 'Resume Builder & Critique', icon: FileText },
           { id: 'linkedin' as ProfileTab, label: 'LinkedIn & Portfolio', icon: Linkedin },
@@ -215,7 +215,7 @@ export function ProfessionalProfileView({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? 'border-[#7C5CFF] text-white'
+                  ? 'border-[#F27D63] text-white'
                   : 'border-transparent text-slate-400 hover:text-white'
               }`}
             >
@@ -229,7 +229,7 @@ export function ProfessionalProfileView({
       {/* TAB 1: Resume Builder & AI Feedback */}
       {activeTab === 'resume' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          <div className="xl:col-span-7 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-5">
+          <div className="xl:col-span-7 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-display font-semibold text-white">
                 Structured Technical Resume Draft
@@ -238,7 +238,7 @@ export function ProfessionalProfileView({
                 <button
                   type="button"
                   onClick={handleCopyResume}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#131929] border border-[#2B3652] rounded-lg hover:text-white whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#162033] border border-white/[0.14] rounded-lg hover:text-white whitespace-nowrap"
                 >
                   {copiedResume ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedResume ? 'Copied Text' : 'Copy Text'}
@@ -247,7 +247,7 @@ export function ProfessionalProfileView({
                   type="button"
                   onClick={handleReviewResume}
                   disabled={resumeLoading}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg whitespace-nowrap"
                 >
                   {resumeLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -261,84 +261,89 @@ export function ProfessionalProfileView({
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="resume-headline" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Headline / Target Positioning
                 </label>
                 <input
+                  id="resume-headline"
                   type="text"
                   value={resumeData.headline}
                   onChange={(e) =>
                     onUpdateResume((prev) => ({ ...prev, headline: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none"
+                  className="w-full px-3.5 py-2 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="resume-education" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Education &amp; Relevant Coursework
                 </label>
                 <textarea
+                  id="resume-education"
                   rows={2}
                   value={resumeData.educationSummary}
                   onChange={(e) =>
                     onUpdateResume((prev) => ({ ...prev, educationSummary: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none resize-none"
+                  className="w-full px-3.5 py-2 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="resume-experience" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Experience &amp; Engineering Impact Bullets
                 </label>
                 <textarea
+                  id="resume-experience"
                   rows={5}
                   value={resumeData.experienceBullets}
                   onChange={(e) =>
                     onUpdateResume((prev) => ({ ...prev, experienceBullets: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-sm font-mono text-xs leading-relaxed bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-slate-100 outline-none"
+                  className="w-full px-3.5 py-2 text-sm font-mono text-xs leading-relaxed bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-slate-100 outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="resume-projects" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Selected Projects Summary
                 </label>
                 <textarea
+                  id="resume-projects"
                   rows={3}
                   value={resumeData.projectsSummary}
                   onChange={(e) =>
                     onUpdateResume((prev) => ({ ...prev, projectsSummary: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none resize-none"
+                  className="w-full px-3.5 py-2 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="resume-skills" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Technical Skills Line
                 </label>
                 <input
+                  id="resume-skills"
                   type="text"
                   value={resumeData.skillsLine}
                   onChange={(e) =>
                     onUpdateResume((prev) => ({ ...prev, skillsLine: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none"
+                  className="w-full px-3.5 py-2 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Gemini Resume Feedback Column */}
-          <div className="xl:col-span-5 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-5">
+          <div className="xl:col-span-5 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-display font-semibold text-white">
                 AI Resume Critique
               </h2>
-              <Briefcase className="w-4 h-4 text-[#A78BFA]" />
+              <Briefcase className="w-4 h-4 text-[#F59B85]" />
             </div>
 
             {resumeError && (
@@ -360,7 +365,7 @@ export function ProfessionalProfileView({
 
             {resumeLoading && (
               <div className="py-10 flex flex-col items-center gap-3 text-slate-400">
-                <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFF]" />
+                <Loader2 className="w-5 h-5 animate-spin text-[#F27D63]" />
                 <p className="text-xs">Analyzing resume alignment for {profile.selectedCareer}...</p>
               </div>
             )}
@@ -371,7 +376,7 @@ export function ProfessionalProfileView({
                   {resumeFeedback.summaryVerdict}
                 </p>
 
-                <div className="space-y-1.5 pt-3 border-t border-[#1D2538]">
+                <div className="space-y-1.5 pt-3 border-t border-white/[0.08]">
                   <p className="font-semibold text-emerald-400">What Works Well</p>
                   <ul className="list-disc pl-4 space-y-1 text-slate-300">
                     {resumeFeedback.strengths.map((s, i) => (
@@ -380,7 +385,7 @@ export function ProfessionalProfileView({
                   </ul>
                 </div>
 
-                <div className="space-y-1.5 pt-3 border-t border-[#1D2538]">
+                <div className="space-y-1.5 pt-3 border-t border-white/[0.08]">
                   <p className="font-semibold text-amber-400">Priority Improvements</p>
                   <ul className="list-disc pl-4 space-y-1 text-slate-300">
                     {resumeFeedback.improvements.map((imp, i) => (
@@ -389,18 +394,18 @@ export function ProfessionalProfileView({
                   </ul>
                 </div>
 
-                <div className="space-y-1.5 pt-3 border-t border-[#1D2538]">
+                <div className="space-y-1.5 pt-3 border-t border-white/[0.08]">
                   <p className="font-semibold text-white">Suggested Bullet Rewrites</p>
                   <ul className="space-y-2 text-slate-200">
                     {resumeFeedback.rewrittenBullets.map((b, i) => (
-                      <li key={i} className="p-2.5 rounded-lg bg-[#070910] border border-[#1D2538] leading-relaxed">
+                      <li key={i} className="p-2.5 rounded-lg bg-[#080D18] border border-white/[0.08] leading-relaxed">
                         {b}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="space-y-1 pt-3 border-t border-[#1D2538]">
+                <div className="space-y-1 pt-3 border-t border-white/[0.08]">
                   <p className="font-semibold text-slate-400">Missing Technical Signals</p>
                   <p className="text-slate-200">{resumeFeedback.missingKeywords.join(' · ')}</p>
                 </div>
@@ -413,7 +418,7 @@ export function ProfessionalProfileView({
       {/* TAB 2: LinkedIn & Portfolio Planner */}
       {activeTab === 'linkedin' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          <div className="xl:col-span-5 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-4">
+          <div className="xl:col-span-5 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-4">
             <h2 className="text-base font-display font-semibold text-white">
               Current LinkedIn &amp; Portfolio Summary
             </h2>
@@ -427,13 +432,13 @@ export function ProfessionalProfileView({
               onChange={(e) =>
                 onUpdateResume((prev) => ({ ...prev, linkedinAbout: e.target.value }))
               }
-              className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none resize-none"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none resize-none"
             />
             <button
               type="button"
               onClick={handleReviewLinkedIn}
               disabled={linkedinLoading}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors"
             >
               {linkedinLoading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -450,7 +455,7 @@ export function ProfessionalProfileView({
             )}
           </div>
 
-          <div className="xl:col-span-7 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-5">
+          <div className="xl:col-span-7 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-5">
             <h2 className="text-base font-display font-semibold text-white">
               LinkedIn &amp; Portfolio Recommendations
             </h2>
@@ -463,7 +468,7 @@ export function ProfessionalProfileView({
 
             {linkedinLoading && (
               <div className="py-10 flex flex-col items-center gap-3 text-slate-400">
-                <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFF]" />
+                <Loader2 className="w-5 h-5 animate-spin text-[#F27D63]" />
                 <p className="text-xs">Crafting positioning guidance...</p>
               </div>
             )}
@@ -471,12 +476,12 @@ export function ProfessionalProfileView({
             {linkedinFeedback && !linkedinLoading && (
               <div className="space-y-5 text-xs">
                 <div className="space-y-2">
-                  <p className="font-semibold text-[#A78BFA]">Recommended Headline Options</p>
+                  <p className="font-semibold text-[#F59B85]">Recommended Headline Options</p>
                   <div className="space-y-2">
                     {linkedinFeedback.headlineOptions.map((opt, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-lg bg-[#070910] border border-[#1D2538] text-sm text-white"
+                        className="p-3 rounded-lg bg-[#080D18] border border-white/[0.08] text-sm text-white"
                       >
                         {opt}
                       </div>
@@ -484,18 +489,18 @@ export function ProfessionalProfileView({
                   </div>
                 </div>
 
-                <div className="space-y-2 pt-3 border-t border-[#1D2538]">
+                <div className="space-y-2 pt-3 border-t border-white/[0.08]">
                   <p className="font-semibold text-white">About Section Critique</p>
                   <p className="text-slate-300 leading-relaxed">
                     {linkedinFeedback.aboutSectionFeedback}
                   </p>
-                  <div className="p-3.5 rounded-lg bg-[#070910] border border-[#1D2538] text-slate-200 leading-relaxed">
+                  <div className="p-3.5 rounded-lg bg-[#080D18] border border-white/[0.08] text-slate-200 leading-relaxed">
                     <p className="text-[11px] font-mono text-slate-400 mb-1.5">Suggested About Draft</p>
                     {linkedinFeedback.suggestedAboutDraft}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3 border-t border-[#1D2538]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3 border-t border-white/[0.08]">
                   <div className="space-y-1.5">
                     <p className="font-semibold text-white">Engineering Portfolio Checklist</p>
                     <ul className="list-disc pl-4 space-y-1 text-slate-300">
@@ -532,7 +537,7 @@ export function ProfessionalProfileView({
                 type="button"
                 onClick={handleGenerateQuestions}
                 disabled={questionsLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg whitespace-nowrap"
               >
                 {questionsLoading ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -561,10 +566,10 @@ export function ProfessionalProfileView({
                       setEvaluation(null);
                       setEvalError(null);
                     }}
-                    className={`w-full text-left bg-[#0D111C] border rounded-xl p-4 space-y-1.5 transition-colors ${
+                    className={`w-full text-left bg-[#101726] border rounded-xl p-4 space-y-1.5 transition-colors ${
                       isSelected
-                        ? 'border-[#7C5CFF]'
-                        : 'border-[#1D2538] hover:border-[#2B3652]'
+                        ? 'border-[#F27D63]'
+                        : 'border-white/[0.08] hover:border-white/[0.14]'
                     }`}
                   >
                     <p className="text-xs font-mono text-slate-400">
@@ -579,9 +584,9 @@ export function ProfessionalProfileView({
 
           {/* Answer Practice & Gemini Evaluation */}
           {selectedQuestion && (
-            <div className="xl:col-span-7 bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-5">
+            <div className="xl:col-span-7 bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-5">
               <div className="space-y-1.5">
-                <p className="text-xs font-mono text-[#A78BFA]">
+                <p className="text-xs font-mono text-[#F59B85]">
                   {selectedQuestion.category} Interview Prompt · {selectedQuestion.difficulty}
                 </p>
                 <h3 className="text-lg font-display font-semibold text-white leading-snug">
@@ -593,15 +598,16 @@ export function ProfessionalProfileView({
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">
+                <label htmlFor="interview-answer-input" className="block text-xs font-medium text-slate-300">
                   Your Response (write how you would explain this aloud)
                 </label>
                 <textarea
+                  id="interview-answer-input"
                   rows={6}
                   value={interviewAnswer}
                   onChange={(e) => setInterviewAnswer(e.target.value)}
                   placeholder="Outline your technical reasoning, tradeoffs, complexity, or STAR context here..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
 
@@ -610,7 +616,7 @@ export function ProfessionalProfileView({
                   type="button"
                   onClick={handleEvaluateAnswer}
                   disabled={evaluatingAnswer || !interviewAnswer.trim()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {evaluatingAnswer ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -628,7 +634,7 @@ export function ProfessionalProfileView({
               )}
 
               {evaluation && (
-                <div className="pt-5 border-t border-[#1D2538] space-y-4 text-xs">
+                <div className="pt-5 border-t border-white/[0.08] space-y-4 text-xs">
                   <p className="text-sm font-medium text-white leading-relaxed">
                     {evaluation.verdict}
                   </p>
@@ -652,8 +658,8 @@ export function ProfessionalProfileView({
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-lg bg-[#070910] border border-[#1D2538] space-y-1">
-                    <p className="font-semibold text-[#A78BFA]">Likely Follow-Up Question</p>
+                  <div className="p-3.5 rounded-lg bg-[#080D18] border border-white/[0.08] space-y-1">
+                    <p className="font-semibold text-[#F59B85]">Likely Follow-Up Question</p>
                     <p className="text-slate-200">{evaluation.followUpQuestion}</p>
                   </div>
 

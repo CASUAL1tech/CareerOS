@@ -2,24 +2,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #070910;
-  --color-surface: #0D111C;
-  --color-surface-raised: #131929;
-  --color-border-subtle: #1D2538;
-  --color-border-strong: #2B3652;
-  --color-accent-violet: #7C5CFF;
-  --color-accent-violet-hover: #6D4AF4;
-  --color-accent-cobalt: #3B82F6;
+  --color-obsidian: #080D18;
+  --color-obsidian-soft: #0B111E;
+  --color-surface: #101726;
+  --color-surface-raised: #162033;
+  --color-ivory: #EDE8DF;
+  --color-ink-charcoal: #141821;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-accent-coral: #F27D63;
+  --color-accent-coral-hover: #E86A50;
+  --color-accent-amber: #F59E0B;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #070910;
+    background-color: #080D18;
     color: #F1F5F9;
     scroll-behavior: smooth;
   }
@@ -29,25 +33,36 @@
     text-wrap: balance;
   }
 
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
   /* Optical compensation for light typography on dark surfaces */
   body {
     letter-spacing: 0.005em;
   }
 
-  /* Custom subtle dark scrollbars */
+  /* Accessible visible keyboard focus ring */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #F27D63;
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle obsidian scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #070910;
+    background: #080D18;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1D2538;
+    background: #1F2A40;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2B3652;
+    background: #334361;
   }
 }
 
@@ -55,11 +70,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle ambient top wash for hero/page framing */
+/* Subtle obsidian navy canvas with warm coral ambient glow */
 .ambient-canvas {
+  background-color: #080D18;
   background-image:
-    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(124, 92, 255, 0.12), transparent 70%),
-    radial-gradient(ellipse 45% 30% at 85% 0%, rgba(59, 130, 246, 0.07), transparent 65%);
+    radial-gradient(ellipse 68% 42% at 50% -10%, rgba(242, 125, 99, 0.12), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 88% 4%, rgba(245, 158, 11, 0.06), transparent 65%);
+}
+
+.command-canvas {
+  background-color: #080D18;
+  background-image:
+    radial-gradient(ellipse 55% 32% at 22% -5%, rgba(242, 125, 99, 0.09), transparent 68%),
+    radial-gradient(ellipse 45% 28% at 92% 0%, rgba(242, 125, 99, 0.05), transparent 60%);
 }
 
 /* Markdown prose polish for CareerOS AI and README preview */
@@ -99,16 +122,16 @@
 .careeros-prose code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background-color: #131929;
-  border: 1px solid #1D2538;
+  background-color: #162033;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.12rem 0.35rem;
   border-radius: 0.25rem;
-  color: #C4B5FD;
+  color: #F8B4A3;
 }
 .careeros-prose pre {
-  background-color: #090C15;
-  border: 1px solid #1D2538;
-  border-radius: 0.5rem;
+  background-color: #0B111E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
   padding: 0.85rem 1rem;
   overflow-x: auto;
   margin: 0.75rem 0;
@@ -118,4 +141,13 @@
   border: none;
   padding: 0;
   color: #E2E8F0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

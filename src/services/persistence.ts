@@ -18,6 +18,7 @@ import {
 
 const LOCAL_STORAGE_KEY = 'careeros_workspace_v1';
 
+/** Loads and validates the guest CareerOS workspace from browser localStorage, returning null if empty or corrupted. */
 export function loadLocalWorkspace(): CareerWorkspaceState | null {
   try {
     const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -32,6 +33,7 @@ export function loadLocalWorkspace(): CareerWorkspaceState | null {
   }
 }
 
+/** Saves the active CareerOS workspace to browser localStorage with graceful quota/error handling. */
 export function saveLocalWorkspace(state: CareerWorkspaceState): void {
   try {
     window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
@@ -40,6 +42,7 @@ export function saveLocalWorkspace(state: CareerWorkspaceState): void {
   }
 }
 
+/** Removes any persisted local guest workspace from browser localStorage. */
 export function clearLocalWorkspace(): void {
   try {
     window.localStorage.removeItem(LOCAL_STORAGE_KEY);
@@ -234,6 +237,7 @@ export async function saveWorkspaceToFirestore(
   }
 }
 
+/** Loads the authenticated user's synced workspace from Cloud Firestore, merging with fallback defaults. */
 export async function loadWorkspaceFromFirestore(
   uid: string,
   fallbackBase: CareerWorkspaceState

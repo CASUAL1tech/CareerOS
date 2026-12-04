@@ -24,10 +24,12 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return payload as T;
 }
 
+/** Requests a Gemini-generated student profile assessment and readiness summary. */
 export async function fetchProfileSummary(profile: StudentProfile): Promise<ProfileSummary> {
   return postJson<ProfileSummary>('/api/ai/profile-summary', { profile });
 }
 
+/** Requests 4 AI-matched engineering career path recommendations for the student profile. */
 export async function fetchCareerDiscovery(profile: StudentProfile): Promise<CareerDiscoveryData> {
   const data = await postJson<{ disclaimer: string; recommendations: CareerDiscoveryData['recommendations'] }>(
     '/api/ai/discover-careers',
@@ -40,6 +42,7 @@ export async function fetchCareerDiscovery(profile: StudentProfile): Promise<Car
   };
 }
 
+/** Generates a sequenced 5-phase engineering career roadmap for the target role. */
 export async function fetchCareerRoadmap(
   profile: StudentProfile,
   targetCareer: string
@@ -82,6 +85,7 @@ export async function fetchCareerRoadmap(
   };
 }
 
+/** Generates tiered skill gaps, weekly study schedule, coding exercises, and diagnostic questions. */
 export async function fetchLearningPlan(
   profile: StudentProfile,
   targetCareer: string
@@ -113,6 +117,7 @@ export async function fetchLearningPlan(
   };
 }
 
+/** Generates Beginner, Intermediate, and Advanced engineering portfolio project ideas. */
 export async function fetchProjectIdeas(
   profile: StudentProfile,
   targetCareer: string
@@ -142,6 +147,7 @@ export async function fetchProjectIdeas(
   }));
 }
 
+/** Generates a Markdown development plan or recruiter-ready README for a studio project. */
 export async function fetchProjectBlueprint(
   project: ProjectItem,
   mode: 'plan' | 'readme',
@@ -186,6 +192,7 @@ export interface InterviewEvaluationResult {
   refinedOutline: string;
 }
 
+/** Runs a structured Gemini resume critique tailored to the student's target career. */
 export async function fetchResumeFeedback(
   profile: StudentProfile,
   targetCareer: string,
@@ -199,6 +206,7 @@ export async function fetchResumeFeedback(
   });
 }
 
+/** Generates LinkedIn headline options, about-section feedback, and portfolio checklists. */
 export async function fetchLinkedInFeedback(
   profile: StudentProfile,
   targetCareer: string,
@@ -212,6 +220,7 @@ export async function fetchLinkedInFeedback(
   });
 }
 
+/** Generates technical and behavioral mock interview questions for the target engineering role. */
 export async function fetchInterviewQuestions(
   profile: StudentProfile,
   targetCareer: string
@@ -223,6 +232,7 @@ export async function fetchInterviewQuestions(
   });
 }
 
+/** Evaluates a student's mock interview response with strengths, gaps, and a follow-up question. */
 export async function fetchInterviewEvaluation(
   profile: StudentProfile,
   targetCareer: string,
@@ -238,6 +248,7 @@ export async function fetchInterviewEvaluation(
   });
 }
 
+/** Sends a contextualized prompt and live workspace snapshot to the CareerOS AI agent. */
 export async function sendAgentMessage(payload: {
   message: string;
   history: Array<{ role: 'user' | 'assistant'; content: string }>;

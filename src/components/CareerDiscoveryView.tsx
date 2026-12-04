@@ -59,7 +59,7 @@ export function CareerDiscoveryView({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-mono text-[#A78BFA]">
+          <p className="text-xs font-mono text-[#F59B85]">
             Gemini Career Matching · Active Goal: {profile.selectedCareer}
           </p>
           <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -76,7 +76,7 @@ export function CareerDiscoveryView({
             type="button"
             onClick={() => setShowCompare((v) => !v)}
             disabled={compareIds.length < 2}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-200 bg-[#131929] hover:bg-[#1B2338] disabled:opacity-45 border border-[#2B3652] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-200 bg-[#162033] hover:bg-[#1D2940] disabled:opacity-45 border border-white/[0.14] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Columns2 className="w-3.5 h-3.5" />
             {showCompare ? 'Hide Comparison' : `Compare Selected (${compareIds.length})`}
@@ -86,7 +86,7 @@ export function CareerDiscoveryView({
             type="button"
             onClick={onRegenerate}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {isLoading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -99,8 +99,8 @@ export function CareerDiscoveryView({
       </div>
 
       {/* Transparency Notice */}
-      <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-4 flex items-start gap-3">
-        <Info className="w-4 h-4 text-[#3B82F6] mt-0.5 shrink-0" />
+      <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-4 flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#F59E0B] mt-0.5 shrink-0" />
         <p className="text-xs text-slate-300 leading-relaxed">
           <span className="font-semibold text-white">Methodology note: </span>
           {discovery.disclaimer ||
@@ -123,7 +123,7 @@ export function CareerDiscoveryView({
 
       {/* Side-by-side Comparison Matrix */}
       {showCompare && comparedItems.length >= 2 && (
-        <section className="bg-[#0D111C] border border-[#2B3652] rounded-xl p-6 space-y-4 overflow-x-auto">
+        <section className="bg-[#101726] border border-white/[0.14] rounded-xl p-6 space-y-4 overflow-x-auto">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-base font-display font-semibold text-white">
               Side-by-Side Career Path Comparison
@@ -142,7 +142,7 @@ export function CareerDiscoveryView({
 
           <table className="w-full text-left border-collapse text-sm min-w-[640px]">
             <thead>
-              <tr className="border-b border-[#1D2538] text-xs text-slate-400">
+              <tr className="border-b border-white/[0.08] text-xs text-slate-400">
                 <th className="py-3 pr-4 font-medium w-44">Dimension</th>
                 {comparedItems.map((item) => (
                   <th key={item.id} className="py-3 px-4 font-display font-semibold text-white">
@@ -151,11 +151,11 @@ export function CareerDiscoveryView({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1D2538] text-xs text-slate-300 align-top">
+            <tbody className="divide-y divide-white/[0.08] text-xs text-slate-300 align-top">
               <tr>
                 <td className="py-3 pr-4 text-slate-400 font-medium">AI Match Estimate</td>
                 {comparedItems.map((item) => (
-                  <td key={item.id} className="py-3 px-4 font-mono font-semibold text-[#A78BFA] tabular-nums">
+                  <td key={item.id} className="py-3 px-4 font-mono font-semibold text-[#F59B85] tabular-nums">
                     {item.matchPercent}% (AI estimate)
                   </td>
                 ))}
@@ -203,12 +203,12 @@ export function CareerDiscoveryView({
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-4 animate-pulse"
+              className="bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-4 animate-pulse"
             >
-              <div className="h-5 w-48 bg-[#131929] rounded" />
-              <div className="h-3 w-full bg-[#131929] rounded" />
-              <div className="h-3 w-5/6 bg-[#131929] rounded" />
-              <div className="h-20 w-full bg-[#131929] rounded" />
+              <div className="h-5 w-48 bg-[#162033] rounded" />
+              <div className="h-3 w-full bg-[#162033] rounded" />
+              <div className="h-3 w-5/6 bg-[#162033] rounded" />
+              <div className="h-20 w-full bg-[#162033] rounded" />
             </div>
           ))}
         </div>
@@ -216,8 +216,8 @@ export function CareerDiscoveryView({
 
       {/* Career Cards */}
       {!isLoading && discovery.recommendations.length === 0 && (
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-10 text-center space-y-4">
-          <Compass className="w-8 h-8 text-[#7C5CFF] mx-auto" />
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-10 text-center space-y-4">
+          <Compass className="w-8 h-8 text-[#F27D63] mx-auto" />
           <h2 className="text-lg font-display font-semibold text-white">
             No career recommendations loaded yet
           </h2>
@@ -227,7 +227,7 @@ export function CareerDiscoveryView({
           <button
             type="button"
             onClick={onRegenerate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] rounded-lg"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] rounded-lg"
           >
             Generate Recommendations
           </button>
@@ -245,8 +245,8 @@ export function CareerDiscoveryView({
             return (
               <article
                 key={rec.id}
-                className={`bg-[#0D111C] border rounded-xl p-6 flex flex-col justify-between gap-6 transition-colors ${
-                  isSelectedGoal ? 'border-[#7C5CFF]' : 'border-[#1D2538] hover:border-[#2B3652]'
+                className={`bg-[#101726] border rounded-xl p-6 flex flex-col justify-between gap-6 transition-colors ${
+                  isSelectedGoal ? 'border-[#F27D63]' : 'border-white/[0.08] hover:border-white/[0.14]'
                 }`}
               >
                 <div className="space-y-5">
@@ -264,7 +264,7 @@ export function CareerDiscoveryView({
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-2xl font-bold text-[#A78BFA] tabular-nums">
+                      <p className="font-mono text-2xl font-bold text-[#F59B85] tabular-nums">
                         {rec.matchPercent}%
                       </p>
                       <p className="text-[11px] text-slate-500">Estimate</p>
@@ -280,7 +280,7 @@ export function CareerDiscoveryView({
                   </div>
 
                   {/* Clean hairline details */}
-                  <div className="divide-y divide-[#1D2538] border-y border-[#1D2538] text-xs">
+                  <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
                     <div className="py-3 space-y-1">
                       <p className="font-medium text-slate-400">Required Technical Skills</p>
                       <p className="text-slate-200 leading-relaxed">
@@ -329,8 +329,8 @@ export function CareerDiscoveryView({
                     onClick={() => toggleCompare(rec.id)}
                     className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                       isCompared
-                        ? 'bg-[#131929] border-[#7C5CFF] text-white'
-                        : 'border-[#1D2538] text-slate-300 hover:text-white hover:border-[#2B3652]'
+                        ? 'bg-[#162033] border-[#F27D63] text-white'
+                        : 'border-white/[0.08] text-slate-300 hover:text-white hover:border-white/[0.14]'
                     }`}
                   >
                     {isCompared ? 'Added to Compare' : 'Compare'}
@@ -347,7 +347,7 @@ export function CareerDiscoveryView({
                         type="button"
                         onClick={() => handleChooseCareer(rec.title, false)}
                         disabled={Boolean(selectingTitle)}
-                        className="px-3.5 py-2 text-xs font-medium text-slate-200 bg-[#131929] hover:bg-[#1B2338] border border-[#2B3652] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="px-3.5 py-2 text-xs font-medium text-slate-200 bg-[#162033] hover:bg-[#1D2940] border border-white/[0.14] rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         Set Goal
                       </button>
@@ -355,7 +355,7 @@ export function CareerDiscoveryView({
                         type="button"
                         onClick={() => handleChooseCareer(rec.title, true)}
                         disabled={Boolean(selectingTitle)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         {isBusy ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -55,7 +55,7 @@ export function RoadmapView({
       {/* Header */}
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-mono text-[#A78BFA] tabular-nums">
+          <p className="text-xs font-mono text-[#F59B85] tabular-nums">
             {roadmap.careerTitle} · {profile.weeklyHours} hrs/week pace · {progressPct}% complete
           </p>
           <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -71,7 +71,7 @@ export function RoadmapView({
             aria-label="Select target career for roadmap regeneration"
             value={careerChoice}
             onChange={(e) => setCareerChoice(e.target.value)}
-            className="px-3 py-2 text-xs bg-[#0D111C] border border-[#2B3652] rounded-lg text-slate-200 outline-none focus:border-[#7C5CFF]"
+            className="px-3 py-2 text-xs bg-[#101726] border border-white/[0.14] rounded-lg text-slate-200 outline-none focus:border-[#F27D63]"
           >
             {careerChoices.map((c) => (
               <option key={c} value={c}>
@@ -84,7 +84,7 @@ export function RoadmapView({
             type="button"
             onClick={() => onRegenerateRoadmap(careerChoice)}
             disabled={isGenerating}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {isGenerating ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -97,7 +97,7 @@ export function RoadmapView({
       </div>
 
       {/* Overall Progress Strip */}
-      <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-5 space-y-3">
+      <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3 text-slate-300">
             <span className="font-semibold text-white">Overall Roadmap Completion</span>
@@ -110,13 +110,13 @@ export function RoadmapView({
               {completedTasks}/{totalTasks} practical tasks
             </span>
           </div>
-          <span className="font-mono font-semibold text-[#A78BFA] tabular-nums">
+          <span className="font-mono font-semibold text-[#F59B85] tabular-nums">
             {progressPct}%
           </span>
         </div>
-        <div className="h-2 bg-[#131929] rounded-full overflow-hidden">
+        <div className="h-2 bg-[#162033] rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#7C5CFF] to-[#3B82F6] rounded-full transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[#F27D63] to-[#F59E0B] rounded-full transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -129,7 +129,7 @@ export function RoadmapView({
           onClick={() => setSelectedPhaseId('all')}
           className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
             selectedPhaseId === 'all'
-              ? 'bg-[#131929] text-white border border-[#2B3652]'
+              ? 'bg-[#162033] text-white border border-white/[0.14]'
               : 'text-slate-400 hover:text-white border border-transparent'
           }`}
         >
@@ -142,7 +142,7 @@ export function RoadmapView({
             onClick={() => setSelectedPhaseId(phase.id)}
             className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               selectedPhaseId === phase.id
-                ? 'bg-[#131929] text-white border border-[#2B3652]'
+                ? 'bg-[#162033] text-white border border-white/[0.14]'
                 : 'text-slate-400 hover:text-white border border-transparent'
             }`}
           >
@@ -169,26 +169,26 @@ export function RoadmapView({
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-3 animate-pulse"
+              className="bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-3 animate-pulse"
             >
-              <div className="h-5 w-52 bg-[#131929] rounded" />
-              <div className="h-3 w-full bg-[#131929] rounded" />
-              <div className="h-24 w-full bg-[#131929] rounded" />
+              <div className="h-5 w-52 bg-[#162033] rounded" />
+              <div className="h-3 w-full bg-[#162033] rounded" />
+              <div className="h-24 w-full bg-[#162033] rounded" />
             </div>
           ))}
         </div>
       )}
 
       {!isGenerating && visiblePhases.length === 0 && (
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-10 text-center space-y-4">
-          <Map className="w-8 h-8 text-[#7C5CFF] mx-auto" />
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-10 text-center space-y-4">
+          <Map className="w-8 h-8 text-[#F27D63] mx-auto" />
           <p className="text-base font-display font-semibold text-white">
             No roadmap milestones available yet
           </p>
           <button
             type="button"
             onClick={() => onRegenerateRoadmap(careerChoice)}
-            className="px-4 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] rounded-lg"
+            className="px-4 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] rounded-lg"
           >
             Generate Roadmap
           </button>
@@ -203,7 +203,7 @@ export function RoadmapView({
 
             return (
               <section key={phase.id} className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-[#1D2538]">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-white/[0.08]">
                   <div>
                     <h2 className="text-lg font-display font-semibold text-white">
                       0{pIndex + 1}. {phase.phaseName}
@@ -223,8 +223,8 @@ export function RoadmapView({
                   {phase.milestones.map((milestone) => (
                     <article
                       key={milestone.id}
-                      className={`bg-[#0D111C] border rounded-xl p-6 space-y-5 transition-colors ${
-                        milestone.completed ? 'border-emerald-500/35' : 'border-[#1D2538]'
+                      className={`bg-[#101726] border rounded-xl p-6 space-y-5 transition-colors ${
+                        milestone.completed ? 'border-emerald-500/35' : 'border-white/[0.08]'
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -232,7 +232,7 @@ export function RoadmapView({
                           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                             <span
                               className={
-                                milestone.completed ? 'text-emerald-400 font-medium' : 'text-[#A78BFA] font-medium'
+                                milestone.completed ? 'text-emerald-400 font-medium' : 'text-[#F59B85] font-medium'
                               }
                             >
                               {milestone.completed ? 'Completed' : 'In Progress'}
@@ -254,7 +254,7 @@ export function RoadmapView({
                           className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                             milestone.completed
                               ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/15'
-                              : 'bg-[#131929] border-[#2B3652] text-slate-200 hover:text-white'
+                              : 'bg-[#162033] border-white/[0.14] text-slate-200 hover:text-white'
                           }`}
                         >
                           {milestone.completed ? (
@@ -267,7 +267,7 @@ export function RoadmapView({
                       </div>
 
                       {/* Practical Task Checkboxes */}
-                      <div className="space-y-2.5 pt-2 border-t border-[#1D2538]">
+                      <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
                         <p className="text-xs font-medium text-slate-400">
                           Practical Tasks ({milestone.completedTaskIndexes.length}/{milestone.practicalTasks.length})
                         </p>
@@ -284,7 +284,7 @@ export function RoadmapView({
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => onToggleTask(phase.id, milestone.id, idx)}
-                                  className="mt-1 accent-[#7C5CFF] w-4 h-4 rounded shrink-0 cursor-pointer"
+                                  className="mt-1 accent-[#F27D63] w-4 h-4 rounded shrink-0 cursor-pointer"
                                 />
                                 <span
                                   className={`text-sm leading-relaxed transition-colors ${
@@ -302,7 +302,7 @@ export function RoadmapView({
                       </div>
 
                       {/* Resources & Expected Outcome */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#1D2538] text-xs">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/[0.08] text-xs">
                         <div className="space-y-1.5">
                           <p className="font-medium text-slate-400">
                             Recommended Study Topics &amp; Documentation

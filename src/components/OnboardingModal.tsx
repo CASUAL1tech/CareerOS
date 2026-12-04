@@ -152,11 +152,11 @@ export function OnboardingModal({
       aria-modal="true"
       aria-label={mode === 'create' ? 'Student Onboarding' : 'Edit Student Profile'}
     >
-      <div className="w-full max-w-2xl bg-[#0D111C] border border-[#1D2538] rounded-xl overflow-hidden my-auto">
+      <div className="w-full max-w-2xl bg-[#101726] border border-white/[0.08] rounded-xl overflow-hidden my-auto">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#1D2538] flex items-center justify-between gap-4">
+        <div className="px-6 py-5 border-b border-white/[0.08] flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-mono text-[#A78BFA] tabular-nums">
+            <p className="text-xs font-mono text-[#F59B85] tabular-nums">
               Step {step + 1} of {STEPS.length} · {STEPS[step]}
             </p>
             <h2 className="text-lg font-display font-semibold text-white mt-0.5">
@@ -170,19 +170,19 @@ export function OnboardingModal({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close modal"
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-[#131929] transition-colors"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-[#162033] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Step progress bar */}
-        <div className="grid grid-cols-4 h-1 bg-[#131929]">
+        <div className="grid grid-cols-4 h-1 bg-[#162033]">
           {STEPS.map((label, idx) => (
             <div
               key={label}
               className={`transition-colors ${
-                idx <= step ? 'bg-[#7C5CFF]' : 'bg-transparent'
+                idx <= step ? 'bg-[#F27D63]' : 'bg-transparent'
               }`}
             />
           ))}
@@ -193,27 +193,29 @@ export function OnboardingModal({
           {step === 0 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-name" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Full Name
                 </label>
                 <input
+                  id="onboard-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Priya Nair"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-edu" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Education Level
                   </label>
                   <select
+                    id="onboard-edu"
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none"
                   >
                     <option value="Undergraduate (B.Tech)">Undergraduate (B.Tech)</option>
                     <option value="Undergraduate (B.E.)">Undergraduate (B.E.)</option>
@@ -223,13 +225,14 @@ export function OnboardingModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-year" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Current Academic Year
                   </label>
                   <select
+                    id="onboard-year"
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none"
                   >
                     <option value="1st Year (Freshman)">1st Year (Freshman)</option>
                     <option value="2nd Year (Sophomore)">2nd Year (Sophomore)</option>
@@ -241,27 +244,29 @@ export function OnboardingModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-college" className="block text-xs font-medium text-slate-300 mb-1.5">
                     College / University
                   </label>
                   <input
+                    id="onboard-college"
                     type="text"
                     value={college}
                     onChange={(e) => setCollege(e.target.value)}
                     placeholder="e.g. IIT Roorkee / Purdue University"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-branch" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Engineering Branch
                   </label>
                   <input
+                    id="onboard-branch"
                     type="text"
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
                     placeholder="e.g. Computer Science & Engineering"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                   />
                 </div>
               </div>
@@ -271,39 +276,42 @@ export function OnboardingModal({
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-subjects" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Favourite Engineering Subjects (comma-separated)
                 </label>
                 <input
+                  id="onboard-subjects"
                   type="text"
                   value={favoriteSubjects}
                   onChange={(e) => setFavoriteSubjects(e.target.value)}
                   placeholder="Operating Systems, Linear Algebra, Networks, Algorithms"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-tech-interests" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Technical Interests (comma-separated)
                 </label>
                 <input
+                  id="onboard-tech-interests"
                   type="text"
                   value={technicalInterests}
                   onChange={(e) => setTechnicalInterests(e.target.value)}
                   placeholder="Applied AI, Distributed Systems, Cloud Infrastructure"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Non-Technical Interests & Activities (comma-separated)
+                <label htmlFor="onboard-nontech-interests" className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Non-Technical Interests &amp; Activities (comma-separated)
                 </label>
                 <input
+                  id="onboard-nontech-interests"
                   type="text"
                   value={nonTechnicalInterests}
                   onChange={(e) => setNonTechnicalInterests(e.target.value)}
                   placeholder="Technical Writing, Open-Source Community, Debate"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
             </div>
@@ -312,39 +320,42 @@ export function OnboardingModal({
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-skills" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Current Technical Skills (comma-separated)
                 </label>
                 <textarea
+                  id="onboard-skills"
                   rows={2}
                   value={currentSkills}
                   onChange={(e) => setCurrentSkills(e.target.value)}
                   placeholder="Python, TypeScript, React, SQL, Git, Docker"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none resize-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-strengths" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Key Strengths (comma-separated)
                 </label>
                 <input
+                  id="onboard-strengths"
                   type="text"
                   value={strengths}
                   onChange={(e) => setStrengths(e.target.value)}
                   placeholder="Fast debugging, mathematical rigor, clear documentation"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="onboard-improve" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Areas Requiring Improvement (comma-separated)
                 </label>
                 <input
+                  id="onboard-improve"
                   type="text"
                   value={improvementAreas}
                   onChange={(e) => setImprovementAreas(e.target.value)}
                   placeholder="System design, cloud deployment, mock interviews"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white placeholder:text-slate-500 outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white placeholder:text-slate-500 outline-none"
                 />
               </div>
             </div>
@@ -353,9 +364,9 @@ export function OnboardingModal({
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-2">
+                <p className="block text-xs font-medium text-slate-300 mb-2">
                   Target Career Paths (select one or more)
-                </label>
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {CAREER_PATH_OPTIONS.map((career) => {
                     const active = targetCareerPaths.includes(career);
@@ -363,15 +374,16 @@ export function OnboardingModal({
                       <button
                         key={career}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => toggleCareerPath(career)}
                         className={`flex items-center justify-between px-3.5 py-2.5 text-sm rounded-lg border text-left transition-colors ${
                           active
-                            ? 'bg-[#7C5CFF]/15 border-[#7C5CFF] text-white font-medium'
-                            : 'bg-[#070910] border-[#1D2538] text-slate-300 hover:border-[#2B3652]'
+                            ? 'bg-[#F27D63]/15 border-[#F27D63] text-white font-medium'
+                            : 'bg-[#080D18] border-white/[0.08] text-slate-300 hover:border-white/[0.14]'
                         }`}
                       >
                         <span className="truncate">{career}</span>
-                        {active && <Check className="w-4 h-4 text-[#A78BFA] shrink-0" />}
+                        {active && <Check className="w-4 h-4 text-[#F59B85] shrink-0" />}
                       </button>
                     );
                   })}
@@ -380,17 +392,18 @@ export function OnboardingModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-hours" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Weekly Available Learning Hours:{' '}
                     <span className="font-mono text-white tabular-nums">{weeklyHours} hrs/wk</span>
                   </label>
                   <input
+                    id="onboard-hours"
                     type="range"
                     min={4}
                     max={35}
                     value={weeklyHours}
                     onChange={(e) => setWeeklyHours(Number(e.target.value))}
-                    className="w-full accent-[#7C5CFF] mt-2"
+                    className="w-full accent-[#F27D63] mt-2"
                   />
                   <div className="flex justify-between text-xs text-slate-500 font-mono tabular-nums mt-1">
                     <span>4h</span>
@@ -400,13 +413,14 @@ export function OnboardingModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="onboard-style" className="block text-xs font-medium text-slate-300 mb-1.5">
                     Preferred Learning Style
                   </label>
                   <select
+                    id="onboard-style"
                     value={learningStyle}
                     onChange={(e) => setLearningStyle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#070910] border border-[#1D2538] focus:border-[#7C5CFF] rounded-lg text-white outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#080D18] border border-white/[0.08] focus:border-[#F27D63] rounded-lg text-white outline-none"
                   >
                     {LEARNING_STYLE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -417,12 +431,13 @@ export function OnboardingModal({
                 </div>
               </div>
 
-              <label className="flex items-start gap-3 p-3.5 rounded-lg bg-[#070910] border border-[#1D2538] cursor-pointer">
+              <label htmlFor="onboard-regenerate" className="flex items-start gap-3 p-3.5 rounded-lg bg-[#080D18] border border-white/[0.08] cursor-pointer">
                 <input
+                  id="onboard-regenerate"
                   type="checkbox"
                   checked={regenerateAll}
                   onChange={(e) => setRegenerateAll(e.target.checked)}
-                  className="mt-0.5 accent-[#7C5CFF]"
+                  className="mt-0.5 accent-[#F27D63]"
                 />
                 <span className="text-xs text-slate-300 leading-relaxed">
                   Use Gemini AI to immediately generate a personalized profile assessment
@@ -433,14 +448,14 @@ export function OnboardingModal({
           )}
 
           {(validationError || error) && (
-            <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200">
+            <div role="alert" className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200">
               {validationError || error}
             </div>
           )}
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-[#1D2538] bg-[#090C14] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-t border-white/[0.08] bg-[#090C14] flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => (step === 0 ? onClose() : setStep((s) => s - 1))}
@@ -455,7 +470,7 @@ export function OnboardingModal({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Continue
               <ArrowRight className="w-4 h-4" />
@@ -465,7 +480,7 @@ export function OnboardingModal({
               type="button"
               onClick={handleFinish}
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {isSubmitting ? (
                 <>

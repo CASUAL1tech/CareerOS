@@ -58,7 +58,7 @@ export function LearnUpskillView({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-mono text-[#A78BFA] tabular-nums">
+          <p className="text-xs font-mono text-[#F59B85] tabular-nums">
             {profile.selectedCareer} · Calibrated to {profile.weeklyHours} hrs/week · {profile.learningStyle}
           </p>
           <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -74,7 +74,7 @@ export function LearnUpskillView({
           type="button"
           onClick={onRefreshPlan}
           disabled={isLoading}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
         >
           {isLoading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -87,19 +87,19 @@ export function LearnUpskillView({
 
       {/* Summary Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-4">
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-4">
           <p className="text-xs text-slate-400">Skill Gaps Mastered</p>
           <p className="font-mono text-xl font-semibold text-white tabular-nums mt-1">
             {completedGapsCount} / {learningPlan.skillGaps.length}
           </p>
         </div>
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-4">
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-4">
           <p className="text-xs text-slate-400">Weekly Schedule Completed</p>
           <p className="font-mono text-xl font-semibold text-white tabular-nums mt-1">
             {completedDaysCount} / {learningPlan.weeklySchedule.length} sessions · {totalScheduledHours}h
           </p>
         </div>
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-4">
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-4">
           <p className="text-xs text-slate-400">Coding Exercises Completed</p>
           <p className="font-mono text-xl font-semibold text-white tabular-nums mt-1">
             {learningPlan.codingExercises.filter((e) => e.completed).length} /{' '}
@@ -109,7 +109,7 @@ export function LearnUpskillView({
       </div>
 
       {/* Segmented Navigation Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#1D2538]">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-white/[0.08]">
         {[
           { id: 'skills' as LearnTab, label: 'Skill-Gap Analysis', icon: BookOpen },
           { id: 'schedule' as LearnTab, label: 'Weekly Schedule', icon: Calendar },
@@ -125,7 +125,7 @@ export function LearnUpskillView({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? 'border-[#7C5CFF] text-white'
+                  ? 'border-[#F27D63] text-white'
                   : 'border-transparent text-slate-400 hover:text-white'
               }`}
             >
@@ -161,7 +161,7 @@ export function LearnUpskillView({
                   onClick={() => setTierFilter(tier)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     tierFilter === tier
-                      ? 'bg-[#131929] text-white border border-[#2B3652]'
+                      ? 'bg-[#162033] text-white border border-white/[0.14]'
                       : 'text-slate-400 hover:text-white border border-transparent'
                   }`}
                 >
@@ -180,8 +180,8 @@ export function LearnUpskillView({
               return (
                 <article
                   key={item.id}
-                  className={`bg-[#0D111C] border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
-                    item.completed ? 'border-emerald-500/40' : 'border-[#1D2538]'
+                  className={`bg-[#101726] border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
+                    item.completed ? 'border-emerald-500/40' : 'border-white/[0.08]'
                   }`}
                 >
                   <div className="space-y-3">
@@ -194,15 +194,15 @@ export function LearnUpskillView({
                           {item.skill}
                         </h3>
                       </div>
-                      <span className="font-mono text-xs text-[#A78BFA] tabular-nums shrink-0">
+                      <span className="font-mono text-xs text-[#F59B85] tabular-nums shrink-0">
                         {displayLevel}% / {item.targetLevel}%
                       </span>
                     </div>
 
-                    <div className="h-1.5 bg-[#131929] rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-[#162033] rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
-                          item.completed ? 'bg-emerald-500' : 'bg-[#7C5CFF]'
+                          item.completed ? 'bg-emerald-500' : 'bg-[#F27D63]'
                         }`}
                         style={{ width: `${Math.min(100, displayLevel)}%` }}
                       />
@@ -226,7 +226,7 @@ export function LearnUpskillView({
                     className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                       item.completed
                         ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-                        : 'bg-[#131929] border-[#2B3652] text-slate-200 hover:text-white'
+                        : 'bg-[#162033] border-white/[0.14] text-slate-200 hover:text-white'
                     }`}
                   >
                     {item.completed ? (
@@ -245,8 +245,8 @@ export function LearnUpskillView({
 
       {/* TAB 2: Weekly Schedule */}
       {activeTab === 'schedule' && (
-        <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#1D2538] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="bg-[#101726] border border-white/[0.08] rounded-xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className="text-base font-display font-semibold text-white">
               Weekly Learning Cadence ({totalScheduledHours} hrs planned)
             </h2>
@@ -254,24 +254,24 @@ export function LearnUpskillView({
               Matched to your {profile.weeklyHours} hrs/week availability
             </p>
           </div>
-          <div className="divide-y divide-[#1D2538]">
+          <div className="divide-y divide-white/[0.08]">
             {learningPlan.weeklySchedule.map((slot, idx) => (
               <label
                 key={`${slot.day}-${idx}`}
-                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#131929]/50 transition-colors cursor-pointer"
+                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#162033]/50 transition-colors cursor-pointer"
               >
                 <div className="flex items-start gap-3.5">
                   <input
                     type="checkbox"
                     checked={Boolean(slot.completed)}
                     onChange={() => onToggleScheduleDay(idx)}
-                    className="mt-1 accent-[#7C5CFF] w-4 h-4 rounded shrink-0"
+                    className="mt-1 accent-[#F27D63] w-4 h-4 rounded shrink-0"
                   />
                   <div>
                     <div className="flex items-center gap-2 text-xs text-slate-400">
                       <span className="font-semibold text-white">{slot.day}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-[#A78BFA] tabular-nums">{slot.hours} hrs</span>
+                      <span className="font-mono text-[#F59B85] tabular-nums">{slot.hours} hrs</span>
                     </div>
                     <p
                       className={`text-sm font-medium mt-0.5 ${
@@ -303,8 +303,8 @@ export function LearnUpskillView({
           {learningPlan.codingExercises.map((ex) => (
             <article
               key={ex.id}
-              className={`bg-[#0D111C] border rounded-xl p-6 space-y-4 ${
-                ex.completed ? 'border-emerald-500/40' : 'border-[#1D2538]'
+              className={`bg-[#101726] border rounded-xl p-6 space-y-4 ${
+                ex.completed ? 'border-emerald-500/40' : 'border-white/[0.08]'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -323,7 +323,7 @@ export function LearnUpskillView({
                   className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                     ex.completed
                       ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-                      : 'bg-[#131929] border-[#2B3652] text-slate-200 hover:text-white'
+                      : 'bg-[#162033] border-white/[0.14] text-slate-200 hover:text-white'
                   }`}
                 >
                   {ex.completed ? (
@@ -343,7 +343,7 @@ export function LearnUpskillView({
       {/* TAB 4: Diagnostic Skill Assessment */}
       {activeTab === 'assessment' && (
         <div className="space-y-6">
-          <div className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#101726] border border-white/[0.08] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-display font-semibold text-white">
                 {profile.selectedCareer} Concept Check
@@ -354,7 +354,7 @@ export function LearnUpskillView({
             </div>
             {submittedQuiz && (
               <div className="flex items-center gap-4 shrink-0">
-                <p className="font-mono text-sm font-semibold text-[#A78BFA] tabular-nums">
+                <p className="font-mono text-sm font-semibold text-[#F59B85] tabular-nums">
                   Score: {quizScore} / {learningPlan.assessmentQuestions.length}
                 </p>
                 <button
@@ -363,7 +363,7 @@ export function LearnUpskillView({
                     setSelectedAnswers({});
                     setSubmittedQuiz(false);
                   }}
-                  className="px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#131929] border border-[#2B3652] rounded-lg hover:text-white"
+                  className="px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#162033] border border-white/[0.14] rounded-lg hover:text-white"
                 >
                   Retake
                 </button>
@@ -377,7 +377,7 @@ export function LearnUpskillView({
               return (
                 <div
                   key={q.id}
-                  className="bg-[#0D111C] border border-[#1D2538] rounded-xl p-6 space-y-4"
+                  className="bg-[#101726] border border-white/[0.08] rounded-xl p-6 space-y-4"
                 >
                   <div>
                     <p className="text-xs font-mono text-slate-400">
@@ -392,7 +392,7 @@ export function LearnUpskillView({
                     {q.options.map((opt, optIdx) => {
                       const isPicked = picked === optIdx;
                       const isCorrect = q.correctIndex === optIdx;
-                      let stateStyle = 'bg-[#070910] border-[#1D2538] text-slate-300 hover:border-[#2B3652]';
+                      let stateStyle = 'bg-[#080D18] border-white/[0.08] text-slate-300 hover:border-white/[0.14]';
                       if (submittedQuiz) {
                         if (isCorrect) {
                           stateStyle = 'bg-emerald-500/10 border-emerald-500/50 text-emerald-200';
@@ -400,7 +400,7 @@ export function LearnUpskillView({
                           stateStyle = 'bg-rose-500/10 border-rose-500/50 text-rose-200';
                         }
                       } else if (isPicked) {
-                        stateStyle = 'bg-[#7C5CFF]/15 border-[#7C5CFF] text-white';
+                        stateStyle = 'bg-[#F27D63]/15 border-[#F27D63] text-white';
                       }
 
                       return (
@@ -420,7 +420,7 @@ export function LearnUpskillView({
                   </div>
 
                   {submittedQuiz && (
-                    <p className="text-xs text-slate-300 pt-2 border-t border-[#1D2538] leading-relaxed">
+                    <p className="text-xs text-slate-300 pt-2 border-t border-white/[0.08] leading-relaxed">
                       <span className="font-semibold text-white">Explanation: </span>
                       {q.explanation}
                     </p>
@@ -438,7 +438,7 @@ export function LearnUpskillView({
                 disabled={
                   Object.keys(selectedAnswers).length < learningPlan.assessmentQuestions.length
                 }
-                className="px-5 py-2.5 text-sm font-semibold text-white bg-[#7C5CFF] hover:bg-[#6D4AF4] disabled:opacity-45 rounded-lg transition-colors whitespace-nowrap"
+                className="px-5 py-2.5 text-sm font-semibold text-[#0B111E] bg-[#F27D63] hover:bg-[#E86A50] disabled:opacity-45 rounded-lg transition-colors whitespace-nowrap"
               >
                 Check Answers ({Object.keys(selectedAnswers).length}/
                 {learningPlan.assessmentQuestions.length})
